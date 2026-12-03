@@ -483,6 +483,8 @@ with st.expander('Portada', expanded=True):
 
 with st.expander('General'):
     city_options = [''] + values(jun, 'MUNICIPIO') if jun is not None else ['']
+    if 'Facatativá' not in city_options:
+        city_options.append('Facatativá')
     if 'Ciudad nueva' not in city_options:
         city_options.append('Ciudad nueva')
     city_default = f.get('city', '') if f.get('city', '') in city_options else ''
@@ -611,14 +613,6 @@ with st.expander('General'):
     f['plan_comments'] = st.text_area('Comentarios del plan rector', f.get('plan_comments', ''), key='s2_comments')
     st.info('Book genera las tablas TMCB y EXP. La venta promedio combina ambos grupos. Las convenciones muestran los nombres completos.')
 
-with st.expander('Solución de imagen'):
-    image_uploader('Foto inicial local', 'solution_image_1', 's4_img1')
-    image_uploader('Foto solución de imagen', 'solution_image_2', 's4_img2')
-    f['point_description'] = st.text_area('Descripción del punto', f.get('point_description', ''), key='s4_desc')
-    f['location_link'] = st.text_input('Ubicación — link de Maps', f.get('location_link', f.get('maps_link', '')), key='s4_location')
-    f['traffic_video_link'] = st.text_input('Video tráfico — link', f.get('traffic_video_link', ''), key='s4_video')
-    f['streetview_link'] = st.text_input('Street View — link', f.get('streetview_link', ''), key='s4_street')
-
 for group, title in [('housing', 'Entorno | Generadores Vivienda'), ('employment', 'Entorno | Generadores Empleo'), ('students', 'Entorno | Generadores Estudiantes')]:
     with st.expander(title):
         cards = []
@@ -662,10 +656,6 @@ with st.expander('Microsaturación adicional'):
     else:
         for i in range(1, 6):
             imgs[f'microsaturation_image_{i}'] = None
-
-with st.expander('Layout | Capex'):
-    image_uploader('Foto de layout / CAPEX', 'layout_image', 's6_layout')
-    f['capex_comments'] = st.text_area('Comentarios adicionales', f.get('capex_comments', ''), key='s6_comments')
 
 with st.expander('Tienda Hermana'):
     image_uploader('Foto Tienda Hermana', 'similar_image', 's8_similar')
@@ -773,7 +763,7 @@ if generate:
     if andatti_active:
         render_fields['andatti'] = andatti_payload
     html, render_info = render_with_info(render_fields, sheets, image_bytes)
-    slide_count = 13 if f.get('microsaturation_enabled') == 'Sí' else 12
+    slide_count = 10 if f.get('microsaturation_enabled') == 'Sí' else 9
     st.success(f'Presentación generada con {slide_count} secciones.')
     missing_hambre = render_info.get('hambre_missing') or []
     if missing_hambre:
